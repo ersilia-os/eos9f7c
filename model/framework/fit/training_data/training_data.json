@@ -1,0 +1,44 @@
+{
+  "eos_id": "eos9f7c",
+  "slug": "paeruginosa-permeation",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "A 1 means the compound gets through the outer membrane well, not that it is a strong antibiotic. Only the 600 of 1,260 screened compounds with measurable activity are included. The SMILES are the ones Ersilia standardised for training.",
+  "licence_note": "Manrique et al. published the IC50 values and classes as Supplementary Data 1 of a CC BY 4.0 article. The compounds are a library of antimicrobials, including known antibiotics and efflux pump inhibitors.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "permeability_rank",
+      "former_name": "permeability_proba",
+      "status": "extracted",
+      "file": "data/permeability_rank.csv",
+      "n_rows": 600,
+      "n_positives": 245,
+      "label_type": "binarised",
+      "label_rule": "1 (good permeator): IC50 ratio of P. aeruginosa PΔ6-Pore over PΔ6 of at least 0.5; 0 (weak permeator): ratio below 0.5. IC50 in uM",
+      "cut_chosen_by": "authors",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/ersilia-os/eos9f7c/blob/6654cc02b36909c05490acc8ef95bcf3003320dc/model/framework/fit/data/manrique_paeruginosa_permeability_standard.csv",
+      "source_key": "columns st_smiles and permeability_class",
+      "dataset_url": "https://doi.org/10.1038/s42004-024-01161-y",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://doi.org/10.1038/s42004-024-01161-y",
+      "data_license_basis": "paper-license",
+      "confidence": "high",
+      "evidence": "Supplementary Data 1, sheet IC50 (same 600 compounds and classes); paper for the cut; fit/src/01_fit_oof.py (final fit on all rows); checkpoint metadata.json (600 compounds, 245 actives); the 359 support vectors of the shipped SVC match the CheMeleon descriptors of 359 stored SMILES, with the same classes.",
+      "note": "The final model was fitted on all 600 rows; five-fold out-of-fold validation was used, so there is no separate test set. The ten compounds the paper tests afterwards are not in the file. The other 660 compounds of the library had no measurable inhibitory activity and are not training data. 13 compounds have a ratio of exactly 0.5 and are labelled 1. All 167 compounds with a PΔ6 IC50 of about 1000 or 2000 uM are labelled 0. There are no repeated SMILES. Descriptors: CheMeleon (eos9o72)."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
